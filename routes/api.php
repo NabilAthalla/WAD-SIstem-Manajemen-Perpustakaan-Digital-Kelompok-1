@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\BukuApiController;
+use App\Http\Controllers\Api\MemberController as MemberApiController;
+use App\Http\Controllers\Api\MembershipTypeController as MembershipTypeApiController;
 use App\Http\Controllers\Api\PublisherApiController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,3 +24,14 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 //   GET /api/publishers/{id}   -> satu penerbit
 Route::get('/publishers', [PublisherApiController::class, 'index']);
 Route::get('/publishers/{id}', [PublisherApiController::class, 'show']);
+
+// ===== LUTHFI (MODUL ANGGOTA & KARTU) =====
+//   GET    /api/members, /api/members/{id}                (publik)
+//   POST   /api/members | PUT/DELETE /api/members/{id}    (token Sanctum + admin)
+//   GET    /api/membership-types, /api/membership-types/{id}
+Route::apiResource('members', MemberApiController::class)->only(['index', 'show'])->names('api.members');
+Route::apiResource('membership-types', MembershipTypeApiController::class)->only(['index', 'show'])->names('api.membership-types');
+
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+    Route::apiResource('members', MemberApiController::class)->only(['store', 'update', 'destroy'])->names('api.members');
+});

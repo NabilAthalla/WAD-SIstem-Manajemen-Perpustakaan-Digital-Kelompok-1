@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MembershipTypeController;
 use App\Http\Controllers\PublisherController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,4 +34,17 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('publishers', PublisherController::class)->except(['index', 'show']);
+});
+
+// ===== LUTHFI (MODUL ANGGOTA & KARTU) =====
+// Urutan penting: grup admin (members/create) harus SEBELUM members/{member} (show).
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('members', MemberController::class)->except(['index', 'show']);
+    Route::resource('membership-types', MembershipTypeController::class)->except(['index', 'show']);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('members/{member}/card', [MemberController::class, 'card'])->name('members.card');
+    Route::resource('members', MemberController::class)->only(['index', 'show']);
+    Route::get('membership-types', [MembershipTypeController::class, 'index'])->name('membership-types.index');
 });

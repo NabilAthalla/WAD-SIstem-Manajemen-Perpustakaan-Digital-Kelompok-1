@@ -130,7 +130,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#"><i class="bi bi-people me-1"></i> Anggota & Kartu</a>
+                    <a class="nav-link {{ request()->routeIs('members.*', 'membership-types.*') ? 'active' : '' }}" href="{{ route('members.index') }}"><i class="bi bi-people me-1"></i> Anggota & Kartu</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('publishers.*') ? 'active' : '' }}" href="{{ route('publishers.index') }}">
@@ -182,6 +182,12 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
     @if ($errors->any())
         <div class="alert alert-danger">
             <ul class="mb-0">
@@ -200,6 +206,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@stack('scripts')
 </body>
 </html>
-```[cite: 11, 12]

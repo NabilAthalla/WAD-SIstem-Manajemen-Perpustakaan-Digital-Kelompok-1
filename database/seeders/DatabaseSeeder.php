@@ -55,5 +55,11 @@ class DatabaseSeeder extends Seeder
             'alamat'       => 'Jl. Rancaekek Kencana No. 12, Bandung',
             'wilayah_asal' => 'Jawa Barat',
         ]);
+
+        // ===== LUTHFI (MODUL ANGGOTA & KARTU) =====
+        $this->call([
+            MembershipTypeSeeder::class,
+            MemberSeeder::class,
+        ]);
     }
 }
