@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Buku;
 use App\Models\Kategori;
+use App\Models\Publisher;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -11,6 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // ===== NABIL (MODUL A) =====
         // Password otomatis di-hash oleh cast 'hashed' di model User
         User::updateOrCreate(['email' => 'admin@literahub.test'], [
             'name' => 'Nabil Athalla', 'password' => 'admin123', 'role' => 'admin',
@@ -40,5 +42,18 @@ class DatabaseSeeder extends Seeder
                 'stok' => $stok,
             ]);
         }
+
+        // ===== FAJAR (MODUL PENERBIT) =====
+        // Data contoh penerbit
+        Publisher::firstOrCreate(['nama_penerbit' => 'Gramedia Pustaka Utama'], [
+            'kontak_sales' => '0812-1111-2222',
+            'alamat'       => 'Jl. Palmerah Barat No. 29, Jakarta',
+            'wilayah_asal' => 'DKI Jakarta',
+        ]);
+        Publisher::firstOrCreate(['nama_penerbit' => 'Informatika Bandung'], [
+            'kontak_sales' => '0857-5555-6666',
+            'alamat'       => 'Jl. Rancaekek Kencana No. 12, Bandung',
+            'wilayah_asal' => 'Jawa Barat',
+        ]);
     }
 }

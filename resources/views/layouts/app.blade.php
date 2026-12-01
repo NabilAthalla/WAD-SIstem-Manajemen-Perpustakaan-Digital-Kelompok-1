@@ -133,7 +133,9 @@
                     <a class="nav-link" href="#"><i class="bi bi-people me-1"></i> Anggota & Kartu</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#"><i class="bi bi-truck me-1"></i> Penerbit & Supplier</a>
+                    <a class="nav-link {{ request()->routeIs('publishers.*') ? 'active' : '' }}" href="{{ route('publishers.index') }}">
+                        <i class="bi bi-truck me-1"></i> Penerbit & Supplier
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#"><i class="bi bi-building me-1"></i> Fasilitas & Area</a>
@@ -200,3 +202,4 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+```[cite: 11, 12]
